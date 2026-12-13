@@ -1,0 +1,10 @@
+{
+  "name": "MiniHotel",
+  "short_name": "MiniHotel",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4e5f",
+  "lang": "ru",
+  "icons": []
+}
