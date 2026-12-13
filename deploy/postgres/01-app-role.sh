@@ -1,0 +1,7 @@
+#!/bin/bash
+# Приложение работает под отдельной ролью без SUPERUSER и BYPASSRLS — иначе RLS не действует.
+set -euo pipefail
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<SQL
+CREATE ROLE ${POSTGRES_APP_USER} LOGIN PASSWORD '${POSTGRES_APP_PASSWORD}' CREATEDB NOSUPERUSER NOBYPASSRLS;
+CREATE DATABASE ${POSTGRES_DB_APP} OWNER ${POSTGRES_APP_USER};
+SQL
